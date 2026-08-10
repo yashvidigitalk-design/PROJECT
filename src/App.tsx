@@ -523,57 +523,57 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0d0f12] text-[#eff1f4] flex flex-col font-body dark">
-      {/* Fixed Sidebar */}
-      <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col font-body">
+      {/* Top Header Bar */}
+      <Header
+        onOpenSearch={() => setIsSearchOpen(true)}
+        onOpenNotifications={() => setIsNotificationsOpen(!isNotificationsOpen)}
+        unreadCount={2}
+      />
 
-      {/* Main Content Workspace */}
-      <div className="flex-1 flex flex-col">
-        {/* Sticky Top Header */}
-        <Header
-          onOpenSearch={() => setIsSearchOpen(true)}
-          onOpenNotifications={() => setIsNotificationsOpen(!isNotificationsOpen)}
-          unreadCount={2}
-        />
-
-        {/* Notifications Slide-over Popover */}
-        {isNotificationsOpen && (
-          <div className="fixed top-16 right-8 w-80 bg-[#191d28] rounded-2xl border border-slate-800 shadow-2xl p-4 z-50 space-y-3 animate-fade-in font-mono-geist">
-            <div className="flex justify-between items-center border-b border-slate-800 pb-2">
-              <h4 className="font-display font-bold text-sm text-white flex items-center space-x-1.5">
-                <span className="material-symbols-outlined text-base text-[#68fadd]">notifications</span>
-                <span>Supply Chain Alerts</span>
-              </h4>
-              <button
-                onClick={() => setIsNotificationsOpen(false)}
-                className="text-xs text-slate-400 hover:text-white"
-              >
-                Close
-              </button>
+      {/* Notifications Slide-over Popover */}
+      {isNotificationsOpen && (
+        <div className="fixed top-16 right-8 w-80 bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 z-50 space-y-3 animate-fade-in font-mono-geist">
+          <div className="flex justify-between items-center border-b border-slate-100 pb-2">
+            <h4 className="font-display font-bold text-sm text-slate-900 flex items-center space-x-1.5">
+              <span className="material-symbols-outlined text-base text-indigo-600">notifications</span>
+              <span>Supply Chain Alerts</span>
+            </h4>
+            <button
+              onClick={() => setIsNotificationsOpen(false)}
+              className="text-xs text-slate-400 hover:text-slate-700 cursor-pointer font-bold"
+            >
+              Close
+            </button>
+          </div>
+          <div className="space-y-2 text-xs">
+            <div className="p-2.5 bg-rose-50 rounded-xl border-l-4 border-rose-500">
+              <p className="font-bold text-rose-800">Egyptian Cotton Stock Low</p>
+              <p className="text-[10px] text-slate-600 mt-0.5">8 days remaining at current burn rate (+140kg/day).</p>
             </div>
-            <div className="space-y-2 text-xs">
-              <div className="p-2.5 bg-[#93000a]/30 rounded-lg border-l-2 border-[#ffb4ab]">
-                <p className="font-bold text-[#ffb4ab]">Egyptian Cotton Stock Low</p>
-                <p className="text-[10px] text-slate-300">8 days remaining at current burn rate (+140kg/day).</p>
-              </div>
-              <div className="p-2.5 bg-[#68fadd]/20 rounded-lg border-l-2 border-[#68fadd]">
-                <p className="font-bold text-[#68fadd]">Mumbai Capacity Ready</p>
-                <p className="text-[10px] text-slate-300">15% silk batch transfer ready for execution.</p>
-              </div>
+            <div className="p-2.5 bg-indigo-50 rounded-xl border-l-4 border-indigo-600">
+              <p className="font-bold text-indigo-900">Mumbai Capacity Ready</p>
+              <p className="text-[10px] text-slate-600 mt-0.5">15% silk batch transfer ready for execution.</p>
             </div>
           </div>
-        )}
+        </div>
+      )}
+
+      {/* Main Workspace Layout */}
+      <div className="flex-1 flex pt-16">
+        {/* Fixed Left Sidebar */}
+        <Sidebar activeTab={activeTab} setActiveTab={setActiveTab} />
 
         {/* Main View Area */}
-        <main className="ml-72 flex-1">
+        <main className="ml-72 flex-1 min-h-[calc(100vh-4rem)]">
           {renderActiveView()}
         </main>
       </div>
 
       {/* Floating Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#161a26] text-white px-5 py-3 rounded-xl shadow-2xl font-mono-geist text-xs font-bold flex items-center space-x-2 border border-[#68fadd] animate-bounce">
-          <span className="material-symbols-outlined text-base text-[#68fadd]">check_circle</span>
+        <div className="fixed bottom-6 right-6 z-50 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl font-mono-geist text-xs font-bold flex items-center space-x-2 border border-indigo-500 animate-bounce">
+          <span className="material-symbols-outlined text-base text-indigo-400">check_circle</span>
           <span>{toastMessage}</span>
         </div>
       )}

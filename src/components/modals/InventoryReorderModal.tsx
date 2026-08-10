@@ -27,76 +27,82 @@ export const InventoryReorderModal: React.FC<InventoryReorderModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-      <div className="w-full max-w-lg bg-white dark:bg-[#1a1e28] rounded-2xl p-6 border border-[#c6c5d4]/40 dark:border-slate-700 shadow-2xl space-y-6">
-        <div className="flex justify-between items-center">
-          <div className="flex items-center space-x-3">
-            <div className="p-2.5 bg-[#ffdad6] dark:bg-[#93000a]/50 text-[#ba1a1a] dark:text-[#ffb4ab] rounded-xl">
-              <span className="material-symbols-outlined text-xl">inventory_2</span>
+    <div className="fixed inset-0 z-50 flex justify-end animate-fade-in">
+      {/* Backdrop overlay */}
+      <div className="fixed inset-0 bg-slate-900/40 backdrop-blur-xs cursor-pointer" onClick={onClose} />
+
+      {/* Slide-over Drawer Panel */}
+      <div className="bg-white border-l border-slate-200 w-full max-w-md h-screen fixed top-0 right-0 shadow-2xl flex flex-col justify-between p-6 z-10 animate-drawer-slide-in overflow-y-auto">
+        <div className="space-y-6">
+          <div className="flex justify-between items-center pb-4 border-b border-slate-200/80">
+            <div className="flex items-center space-x-3">
+              <div className="p-2.5 bg-rose-50 text-rose-700 rounded-xl border border-rose-200">
+                <span className="material-symbols-outlined text-xl">inventory_2</span>
+              </div>
+              <div>
+                <h3 className="font-display text-xl font-bold text-slate-900">
+                  Initiate Raw Material Order
+                </h3>
+                <p className="text-xs font-mono-geist text-slate-500 font-medium">
+                  {alert.material}
+                </p>
+              </div>
             </div>
-            <div>
-              <h3 className="font-display text-xl font-bold text-[#000666] dark:text-white">
-                Initiate Raw Material Order
-              </h3>
-              <p className="text-xs font-mono-geist text-[#454652] dark:text-slate-400">
-                {alert.material}
-              </p>
+            <button onClick={onClose} className="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-xl transition-colors cursor-pointer">
+              <span className="material-symbols-outlined text-xl">close</span>
+            </button>
+          </div>
+
+          <div className="p-4 bg-slate-50 rounded-2xl space-y-2.5 border border-slate-200/80 text-xs font-mono-geist">
+            <div className="flex justify-between">
+              <span className="text-slate-500 font-medium">Primary Supplier:</span>
+              <span className="font-bold text-slate-900">{alert.supplier}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-slate-500 font-medium">Current Stock:</span>
+              <span className="font-bold text-slate-900">{alert.currentStock}</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-slate-500 font-medium">Current Stockout Risk:</span>
+              <span className="font-bold text-rose-700">{alert.status} ({alert.daysLeft}d left)</span>
+            </div>
+            <div className="flex justify-between">
+              <span className="text-slate-500 font-medium">Transit Lead Time:</span>
+              <span className="font-bold text-slate-900">{alert.leadTimeDays} Days</span>
             </div>
           </div>
-          <button onClick={onClose} className="p-1 text-[#767683] hover:text-[#000666] dark:hover:text-white">
-            <span className="material-symbols-outlined">close</span>
-          </button>
+
+          <div className="space-y-2">
+            <label className="text-xs font-mono-geist font-bold text-slate-900 block uppercase tracking-wider">
+              Order Quantity (kg):
+            </label>
+            <input
+              type="number"
+              value={orderQuantity}
+              onChange={(e) => setOrderQuantity(parseInt(e.target.value) || 0)}
+              className="w-full px-3.5 py-2.5 bg-white border border-slate-300 rounded-xl text-sm font-mono-geist font-bold text-indigo-700 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+            />
+          </div>
+
+          {ordered && (
+            <div className="p-3.5 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-xs font-mono-geist font-bold flex items-center space-x-2 animate-fade-in">
+              <span className="material-symbols-outlined text-base text-emerald-600">check_circle</span>
+              <span>Purchase Order PO-{Math.floor(Math.random() * 8999 + 1000)} issued to {alert.supplier}!</span>
+            </div>
+          )}
         </div>
 
-        <div className="p-4 bg-[#f2f4f7] dark:bg-[#121417] rounded-xl space-y-2 border border-[#c6c5d4]/30 dark:border-slate-800 text-xs font-mono-geist">
-          <div className="flex justify-between">
-            <span className="text-[#454652] dark:text-slate-400">Primary Supplier:</span>
-            <span className="font-bold text-[#191c1e] dark:text-white">{alert.supplier}</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-[#454652] dark:text-slate-400">Current Stock:</span>
-            <span className="font-bold text-[#191c1e] dark:text-white">{alert.currentStock}</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-[#454652] dark:text-slate-400">Current Stockout Risk:</span>
-            <span className="font-bold text-[#ba1a1a] dark:text-[#ff8e8e]">{alert.status} ({alert.daysLeft}d left)</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-[#454652] dark:text-slate-400">Transit Lead Time:</span>
-            <span className="font-bold text-[#191c1e] dark:text-white">{alert.leadTimeDays} Days</span>
-          </div>
-        </div>
-
-        <div className="space-y-2">
-          <label className="text-xs font-mono-geist font-bold text-[#191c1e] dark:text-white block">
-            Order Quantity (kg):
-          </label>
-          <input
-            type="number"
-            value={orderQuantity}
-            onChange={(e) => setOrderQuantity(parseInt(e.target.value) || 0)}
-            className="w-full px-3.5 py-2 bg-[#f2f4f7] dark:bg-[#121417] border border-[#c6c5d4] dark:border-slate-700 rounded-lg text-sm font-mono-geist font-bold text-[#000666] dark:text-[#68fadd]"
-          />
-        </div>
-
-        {ordered && (
-          <div className="p-3 bg-[#68fadd]/20 border border-[#68fadd]/40 text-[#005145] dark:text-[#68fadd] rounded-xl text-xs font-mono-geist font-bold flex items-center space-x-2">
-            <span className="material-symbols-outlined text-base">check_circle</span>
-            <span>Purchase Order PO-{Math.floor(Math.random() * 8999 + 1000)} issued to {alert.supplier}!</span>
-          </div>
-        )}
-
-        <div className="flex justify-end space-x-3">
+        <div className="pt-4 border-t border-slate-200 flex justify-end space-x-3">
           <button
             onClick={onClose}
-            className="px-4 py-2 bg-[#f2f4f7] dark:bg-[#252b3b] text-[#191c1e] dark:text-white text-xs font-mono-geist uppercase font-bold rounded-lg hover:bg-[#e0e3e6]"
+            className="px-4 py-2.5 bg-slate-100 text-slate-700 text-xs font-mono-geist uppercase font-bold rounded-xl hover:bg-slate-200 cursor-pointer"
           >
             Cancel
           </button>
           <button
             onClick={handleOrder}
             disabled={ordered}
-            className="px-4 py-2 bg-[#000666] dark:bg-[#1a237e] text-white text-xs font-mono-geist uppercase font-bold rounded-lg hover:bg-[#1a237e]"
+            className="flex-1 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-mono-geist uppercase font-bold rounded-xl shadow-md shadow-indigo-500/20 cursor-pointer"
           >
             Issue Purchase Order
           </button>

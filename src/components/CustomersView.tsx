@@ -133,24 +133,24 @@ export const CustomersView: React.FC<CustomersProps> = ({
       {/* Header & Sub-Tabs */}
       <div className="flex flex-col md:flex-row justify-between md:items-end gap-4">
         <div>
-          <p className="text-xs font-mono-geist uppercase tracking-wider text-slate-400">
+          <p className="text-xs font-mono-geist font-bold uppercase tracking-wider text-slate-500">
             Fashion Brand Portfolio &amp; CRM
           </p>
-          <h2 className="font-display text-3xl font-bold text-white">
+          <h2 className="font-display text-3xl font-extrabold text-slate-900">
             Customer Management
           </h2>
         </div>
 
         <div className="flex items-center space-x-3">
-          <div className="flex space-x-2 bg-[#1a1f2e] p-1.5 rounded-xl border border-slate-800">
+          <div className="flex space-x-1.5 bg-slate-200/70 p-1.5 rounded-2xl border border-slate-300/80 shadow-inner">
             {(['Customer Details', 'Purchase History', 'Loyalty Points'] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-mono-geist font-semibold transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-mono-geist font-bold transition-all cursor-pointer ${
                   activeTab === tab
-                    ? 'bg-[#68fadd] text-[#00201a] shadow-xs font-bold'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-indigo-600 text-white shadow-xs font-bold'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/80'
                 }`}
               >
                 {tab}
@@ -160,7 +160,7 @@ export const CustomersView: React.FC<CustomersProps> = ({
 
           <button
             onClick={handleOpenAdd}
-            className="px-4 py-2 bg-[#68fadd] text-[#00201a] rounded-xl font-mono-geist text-xs font-bold uppercase flex items-center space-x-1.5 hover:bg-[#52e8cb] transition-all cursor-pointer shadow-lg shadow-[#68fadd]/10"
+            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-mono-geist text-xs font-bold uppercase flex items-center space-x-1.5 transition-all cursor-pointer shadow-md shadow-indigo-500/20"
           >
             <span className="material-symbols-outlined text-base">add</span>
             <span>Add Entry</span>
@@ -172,40 +172,40 @@ export const CustomersView: React.FC<CustomersProps> = ({
       {activeTab === 'Customer Details' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {customers.map((c) => (
-            <div key={c.id} className="glass-card rounded-2xl p-6 border border-slate-800 space-y-4">
+            <div key={c.id} className="glass-card rounded-2xl p-6 border border-slate-200/80 space-y-4 shadow-sm">
               <div className="flex justify-between items-start">
                 <div>
-                  <span className="text-[10px] font-mono-geist uppercase font-bold text-slate-400">
+                  <span className="text-[10px] font-mono-geist uppercase font-bold text-slate-500">
                     {c.hq}
                   </span>
-                  <h3 className="font-display text-xl font-bold text-white">{c.name}</h3>
+                  <h3 className="font-display text-xl font-bold text-slate-900">{c.name}</h3>
                 </div>
-                <span className="px-2.5 py-1 text-xs font-mono-geist font-bold rounded bg-[#1a237e] text-[#68fadd]">
+                <span className="px-2.5 py-1 text-xs font-mono-geist font-bold rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200">
                   {c.tier}
                 </span>
               </div>
 
-              <div className="p-3 bg-[#1f2430] rounded-xl border border-slate-800 text-xs font-mono-geist flex justify-between">
+              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 text-xs font-mono-geist flex justify-between">
                 <div>
-                  <span className="text-[10px] text-slate-400 block">Annual Contract Volume:</span>
-                  <span className="font-bold text-[#68fadd]">{c.activeContract}</span>
+                  <span className="text-[10px] text-slate-500 font-bold block">Annual Contract Volume:</span>
+                  <span className="font-extrabold text-indigo-600">{c.activeContract}</span>
                 </div>
                 <div className="text-right">
-                  <span className="text-[10px] text-slate-400 block">Account Manager:</span>
-                  <span className="font-bold text-white">{c.manager}</span>
+                  <span className="text-[10px] text-slate-500 font-bold block">Account Manager:</span>
+                  <span className="font-bold text-slate-900">{c.manager}</span>
                 </div>
               </div>
 
-              <div className="flex justify-end space-x-2 pt-2 border-t border-slate-800">
+              <div className="flex justify-end space-x-2 pt-2 border-t border-slate-200/80">
                 <button
                   onClick={() => handleOpenEdit(c)}
-                  className="px-3 py-1.5 bg-[#252b3b] text-slate-300 hover:text-[#68fadd] rounded text-xs font-mono-geist"
+                  className="px-3 py-1.5 bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg text-xs font-mono-geist font-bold transition-colors cursor-pointer"
                 >
                   Edit Account
                 </button>
                 <button
                   onClick={() => handleDelete(c.id)}
-                  className="px-3 py-1.5 bg-[#381619] text-[#ffb4ab] rounded text-xs font-mono-geist"
+                  className="px-3 py-1.5 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-lg text-xs font-mono-geist font-bold transition-colors cursor-pointer"
                 >
                   Delete
                 </button>
@@ -217,10 +217,10 @@ export const CustomersView: React.FC<CustomersProps> = ({
 
       {/* Sub-Tab 2: Purchase History */}
       {activeTab === 'Purchase History' && (
-        <div className="glass-card rounded-2xl overflow-hidden border border-slate-800 shadow-xl">
+        <div className="glass-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm">
           <table className="w-full text-left border-collapse font-mono-geist text-xs">
             <thead>
-              <tr className="bg-[#181d29] border-b border-slate-800 text-[11px] uppercase tracking-wider text-[#68fadd]">
+              <tr className="bg-slate-100/80 border-b border-slate-200 text-[11px] uppercase tracking-wider text-indigo-700 font-bold">
                 <th className="p-4 pl-6">Purchase ID</th>
                 <th className="p-4">Customer Name</th>
                 <th className="p-4">Order Date</th>
@@ -230,31 +230,31 @@ export const CustomersView: React.FC<CustomersProps> = ({
                 <th className="p-4 pr-6 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-slate-200/60">
               {purchaseHistory.map((p) => (
-                <tr key={p.id} className="hover:bg-[#1a2130] transition-colors">
-                  <td className="p-4 pl-6 font-bold text-white">{p.id}</td>
-                  <td className="p-4 font-bold text-slate-200">{p.customerName}</td>
-                  <td className="p-4 text-slate-400">{p.orderDate}</td>
-                  <td className="p-4 text-slate-300">{p.itemSummary}</td>
+                <tr key={p.id} className="hover:bg-slate-50 transition-colors text-slate-800">
+                  <td className="p-4 pl-6 font-bold text-slate-900">{p.id}</td>
+                  <td className="p-4 font-bold text-slate-900">{p.customerName}</td>
+                  <td className="p-4 text-slate-600">{p.orderDate}</td>
+                  <td className="p-4 text-slate-700">{p.itemSummary}</td>
                   <td className="p-4">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                      p.status === 'Completed' ? 'bg-[#68fadd]/20 text-[#68fadd]' : 'bg-[#1a237e] text-slate-200'
+                    <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold border ${
+                      p.status === 'Completed' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'
                     }`}>
                       {p.status}
                     </span>
                   </td>
-                  <td className="p-4 font-bold text-white">{p.amount}</td>
+                  <td className="p-4 font-extrabold text-indigo-600">{p.amount}</td>
                   <td className="p-4 pr-6 text-right space-x-2">
                     <button
                       onClick={() => handleOpenEdit(p)}
-                      className="px-2.5 py-1 bg-[#252b3b] text-slate-300 hover:text-[#68fadd] rounded text-[11px]"
+                      className="px-3 py-1 bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleDelete(p.id)}
-                      className="px-2.5 py-1 bg-[#381619] text-[#ffb4ab] rounded text-[11px]"
+                      className="px-3 py-1 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-lg text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       Delete
                     </button>
@@ -270,26 +270,26 @@ export const CustomersView: React.FC<CustomersProps> = ({
       {activeTab === 'Loyalty Points' && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {loyaltyAccounts.map((l) => (
-            <div key={l.id} className="glass-card rounded-2xl p-6 border border-slate-800 space-y-3">
+            <div key={l.id} className="glass-card rounded-2xl p-6 border border-slate-200/80 space-y-3 shadow-sm">
               <div className="flex justify-between items-start">
-                <h3 className="font-display text-lg font-bold text-white">{l.customerName}</h3>
-                <span className="px-2.5 py-1 text-xs font-mono-geist font-bold rounded bg-[#68fadd] text-[#00201a]">
+                <h3 className="font-display text-lg font-bold text-slate-900">{l.customerName}</h3>
+                <span className="px-2.5 py-1 text-xs font-mono-geist font-bold rounded-lg bg-indigo-600 text-white">
                   {l.tierStatus}
                 </span>
               </div>
 
-              <div className="p-4 bg-[#1f2430] rounded-xl border border-slate-800 text-center font-mono-geist">
-                <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Points Balance</span>
-                <span className="text-2xl font-bold text-[#68fadd]">{l.pointsBalance.toLocaleString()} pts</span>
-                <span className="text-[11px] text-slate-300 block mt-1">Discount Rate: {l.discountRate}</span>
+              <div className="p-4 bg-slate-50 rounded-xl border border-slate-200/80 text-center font-mono-geist">
+                <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Points Balance</span>
+                <span className="text-2xl font-black text-indigo-600">{l.pointsBalance.toLocaleString()} pts</span>
+                <span className="text-[11px] text-slate-600 font-medium block mt-1">Discount Rate: {l.discountRate}</span>
               </div>
 
-              <div className="flex justify-between items-center text-[10px] font-mono-geist text-slate-400 pt-2 border-t border-slate-800">
+              <div className="flex justify-between items-center text-[10px] font-mono-geist text-slate-500 font-medium pt-2 border-t border-slate-200/80">
                 <span>Last Activity: {l.lastActivity}</span>
-                <div className="space-x-1">
-                  <button onClick={() => handleOpenEdit(l)} className="text-[#68fadd] hover:underline">Edit</button>
+                <div className="space-x-2">
+                  <button onClick={() => handleOpenEdit(l)} className="text-indigo-600 font-bold hover:underline cursor-pointer">Edit</button>
                   <span>•</span>
-                  <button onClick={() => handleDelete(l.id)} className="text-[#ffb4ab] hover:underline">Delete</button>
+                  <button onClick={() => handleDelete(l.id)} className="text-rose-600 font-bold hover:underline cursor-pointer">Delete</button>
                 </div>
               </div>
             </div>

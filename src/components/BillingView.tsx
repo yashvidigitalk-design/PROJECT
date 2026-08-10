@@ -119,9 +119,9 @@ export const BillingView: React.FC<BillingProps> = ({
         onAddPayment({
           paymentId: formData.paymentId || 'PAY-900100',
           invoiceRef: formData.invoiceRef || 'INV-2024-001',
-          client: formData.client || 'Acne Studios',
+          client: formData.client || 'Totême Stockholm',
           paymentMethod: formData.paymentMethod || 'Bank Transfer',
-          amount: formData.amount || '$128,400.00',
+          amount: formData.amount || '$100,000.00',
           paymentDate: formData.paymentDate || '2024-08-05',
           status: formData.status || 'Success',
         });
@@ -169,24 +169,24 @@ export const BillingView: React.FC<BillingProps> = ({
       {/* Header & Sub-Tabs */}
       <div className="flex flex-col md:flex-row justify-between md:items-end gap-4">
         <div>
-          <p className="text-xs font-mono-geist uppercase tracking-wider text-slate-400">
+          <p className="text-xs font-mono-geist font-bold uppercase tracking-wider text-slate-500">
             Invoicing &amp; Financial Ledger
           </p>
-          <h2 className="font-display text-3xl font-bold text-white">
+          <h2 className="font-display text-3xl font-extrabold text-slate-900">
             Billing &amp; GST Compliance
           </h2>
         </div>
 
         <div className="flex items-center space-x-3">
-          <div className="flex space-x-2 bg-[#1a1f2e] p-1.5 rounded-xl border border-slate-800">
+          <div className="flex space-x-1.5 bg-slate-200/70 p-1.5 rounded-2xl border border-slate-300/80 shadow-inner">
             {(['Invoice', 'Payments', 'GST', 'Reports'] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-mono-geist font-semibold transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-mono-geist font-bold transition-all cursor-pointer ${
                   activeTab === tab
-                    ? 'bg-[#68fadd] text-[#00201a] shadow-xs font-bold'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-indigo-600 text-white shadow-xs font-bold'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/80'
                 }`}
               >
                 {tab}
@@ -196,7 +196,7 @@ export const BillingView: React.FC<BillingProps> = ({
 
           <button
             onClick={handleOpenAdd}
-            className="px-4 py-2 bg-[#68fadd] text-[#00201a] rounded-xl font-mono-geist text-xs font-bold uppercase flex items-center space-x-1.5 hover:bg-[#52e8cb] transition-all cursor-pointer shadow-lg shadow-[#68fadd]/10"
+            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-mono-geist text-xs font-bold uppercase flex items-center space-x-1.5 transition-all cursor-pointer shadow-md shadow-indigo-500/20"
           >
             <span className="material-symbols-outlined text-base">add</span>
             <span>Add Entry</span>
@@ -206,10 +206,10 @@ export const BillingView: React.FC<BillingProps> = ({
 
       {/* Sub-Tab 1: Invoices */}
       {activeTab === 'Invoice' && (
-        <div className="glass-card rounded-2xl overflow-hidden border border-slate-800 shadow-xl">
+        <div className="glass-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm">
           <table className="w-full text-left border-collapse font-mono-geist text-xs">
             <thead>
-              <tr className="bg-[#181d29] border-b border-slate-800 text-[11px] uppercase tracking-wider text-[#68fadd]">
+              <tr className="bg-slate-100/80 border-b border-slate-200 text-[11px] uppercase tracking-wider text-indigo-700 font-bold">
                 <th className="p-4 pl-6">Invoice Ref</th>
                 <th className="p-4">Entity</th>
                 <th className="p-4">Due Date</th>
@@ -218,30 +218,30 @@ export const BillingView: React.FC<BillingProps> = ({
                 <th className="p-4 pr-6 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-slate-200/60">
               {invoices.map((inv) => (
-                <tr key={inv.id} className="hover:bg-[#1a2130] transition-colors">
-                  <td className="p-4 pl-6 font-bold text-white">{inv.inv}</td>
-                  <td className="p-4 font-bold text-slate-200">{inv.client}</td>
-                  <td className="p-4 text-slate-400">{inv.date}</td>
+                <tr key={inv.id} className="hover:bg-slate-50 transition-colors text-slate-800">
+                  <td className="p-4 pl-6 font-bold text-slate-900">{inv.inv}</td>
+                  <td className="p-4 font-bold text-slate-900">{inv.client}</td>
+                  <td className="p-4 text-slate-600">{inv.date}</td>
                   <td className="p-4">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                      inv.status === 'Paid' ? 'bg-[#68fadd]/20 text-[#68fadd]' : 'bg-[#1a237e] text-slate-200'
+                    <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold border ${
+                      inv.status === 'Paid' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'
                     }`}>
                       {inv.status}
                     </span>
                   </td>
-                  <td className="p-4 font-bold text-white">{inv.amount}</td>
+                  <td className="p-4 font-extrabold text-indigo-600">{inv.amount}</td>
                   <td className="p-4 pr-6 text-right space-x-2">
                     <button
                       onClick={() => handleOpenEdit(inv)}
-                      className="px-2.5 py-1 bg-[#252b3b] text-slate-300 hover:text-[#68fadd] rounded text-[11px]"
+                      className="px-3 py-1 bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleDelete(inv.id)}
-                      className="px-2.5 py-1 bg-[#381619] text-[#ffb4ab] rounded text-[11px]"
+                      className="px-3 py-1 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-lg text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       Delete
                     </button>
@@ -255,10 +255,10 @@ export const BillingView: React.FC<BillingProps> = ({
 
       {/* Sub-Tab 2: Payments */}
       {activeTab === 'Payments' && (
-        <div className="glass-card rounded-2xl overflow-hidden border border-slate-800 shadow-xl">
+        <div className="glass-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm">
           <table className="w-full text-left border-collapse font-mono-geist text-xs">
             <thead>
-              <tr className="bg-[#181d29] border-b border-slate-800 text-[11px] uppercase tracking-wider text-[#68fadd]">
+              <tr className="bg-slate-100/80 border-b border-slate-200 text-[11px] uppercase tracking-wider text-indigo-700 font-bold">
                 <th className="p-4 pl-6">Payment ID</th>
                 <th className="p-4">Invoice Ref</th>
                 <th className="p-4">Client</th>
@@ -269,32 +269,32 @@ export const BillingView: React.FC<BillingProps> = ({
                 <th className="p-4 pr-6 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-slate-200/60">
               {payments.map((p) => (
-                <tr key={p.id} className="hover:bg-[#1a2130] transition-colors">
-                  <td className="p-4 pl-6 font-bold text-white">{p.paymentId}</td>
-                  <td className="p-4 font-bold text-slate-200">{p.invoiceRef}</td>
-                  <td className="p-4 text-slate-300">{p.client}</td>
-                  <td className="p-4 text-slate-400">{p.paymentMethod}</td>
-                  <td className="p-4 text-slate-400">{p.paymentDate}</td>
+                <tr key={p.id} className="hover:bg-slate-50 transition-colors text-slate-800">
+                  <td className="p-4 pl-6 font-bold text-slate-900">{p.paymentId}</td>
+                  <td className="p-4 font-bold text-slate-900">{p.invoiceRef}</td>
+                  <td className="p-4 text-slate-700">{p.client}</td>
+                  <td className="p-4 text-slate-600">{p.paymentMethod}</td>
+                  <td className="p-4 text-slate-600">{p.paymentDate}</td>
                   <td className="p-4">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                      p.status === 'Success' ? 'bg-[#68fadd]/20 text-[#68fadd]' : 'bg-[#ba1a1a]/30 text-[#ffb4ab]'
+                    <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold border ${
+                      p.status === 'Success' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'
                     }`}>
                       {p.status}
                     </span>
                   </td>
-                  <td className="p-4 font-bold text-white">{p.amount}</td>
+                  <td className="p-4 font-extrabold text-indigo-600">{p.amount}</td>
                   <td className="p-4 pr-6 text-right space-x-2">
                     <button
                       onClick={() => handleOpenEdit(p)}
-                      className="px-2.5 py-1 bg-[#252b3b] text-slate-300 hover:text-[#68fadd] rounded text-[11px]"
+                      className="px-3 py-1 bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleDelete(p.id)}
-                      className="px-2.5 py-1 bg-[#381619] text-[#ffb4ab] rounded text-[11px]"
+                      className="px-3 py-1 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-lg text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       Delete
                     </button>
@@ -308,10 +308,10 @@ export const BillingView: React.FC<BillingProps> = ({
 
       {/* Sub-Tab 3: GST */}
       {activeTab === 'GST' && (
-        <div className="glass-card rounded-2xl overflow-hidden border border-slate-800 shadow-xl">
+        <div className="glass-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm">
           <table className="w-full text-left border-collapse font-mono-geist text-xs">
             <thead>
-              <tr className="bg-[#181d29] border-b border-slate-800 text-[11px] uppercase tracking-wider text-[#68fadd]">
+              <tr className="bg-slate-100/80 border-b border-slate-200 text-[11px] uppercase tracking-wider text-indigo-700 font-bold">
                 <th className="p-4 pl-6">Tax Period</th>
                 <th className="p-4">HSN Code</th>
                 <th className="p-4">Taxable Turnover</th>
@@ -322,18 +322,18 @@ export const BillingView: React.FC<BillingProps> = ({
                 <th className="p-4 pr-6 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-slate-200/60">
               {gstItems.map((g) => (
-                <tr key={g.id} className="hover:bg-[#1a2130] transition-colors">
-                  <td className="p-4 pl-6 font-bold text-white">{g.taxPeriod}</td>
-                  <td className="p-4 font-bold text-slate-200">{g.hsnCode}</td>
-                  <td className="p-4 font-bold text-[#68fadd]">{g.taxableValue}</td>
-                  <td className="p-4 text-slate-300">{g.cgstAmount}</td>
-                  <td className="p-4 text-slate-300">{g.sgstAmount}</td>
-                  <td className="p-4 text-slate-300">{g.igstAmount}</td>
+                <tr key={g.id} className="hover:bg-slate-50 transition-colors text-slate-800">
+                  <td className="p-4 pl-6 font-bold text-slate-900">{g.taxPeriod}</td>
+                  <td className="p-4 font-bold text-slate-900">{g.hsnCode}</td>
+                  <td className="p-4 font-extrabold text-indigo-600">{g.taxableValue}</td>
+                  <td className="p-4 text-slate-600">{g.cgstAmount}</td>
+                  <td className="p-4 text-slate-600">{g.sgstAmount}</td>
+                  <td className="p-4 text-slate-600">{g.igstAmount}</td>
                   <td className="p-4">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                      g.status === 'Filed' ? 'bg-[#68fadd]/20 text-[#68fadd]' : 'bg-[#1a237e] text-slate-200'
+                    <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold border ${
+                      g.status === 'Filed' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-amber-50 text-amber-700 border-amber-200'
                     }`}>
                       {g.status}
                     </span>
@@ -341,13 +341,13 @@ export const BillingView: React.FC<BillingProps> = ({
                   <td className="p-4 pr-6 text-right space-x-2">
                     <button
                       onClick={() => handleOpenEdit(g)}
-                      className="px-2.5 py-1 bg-[#252b3b] text-slate-300 hover:text-[#68fadd] rounded text-[11px]"
+                      className="px-3 py-1 bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleDelete(g.id)}
-                      className="px-2.5 py-1 bg-[#381619] text-[#ffb4ab] rounded text-[11px]"
+                      className="px-3 py-1 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-lg text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       Delete
                     </button>
@@ -363,29 +363,29 @@ export const BillingView: React.FC<BillingProps> = ({
       {activeTab === 'Reports' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {reports.map((r) => (
-            <div key={r.id} className="glass-card rounded-2xl p-6 border border-slate-800 space-y-3">
+            <div key={r.id} className="glass-card rounded-2xl p-6 border border-slate-200/80 space-y-3 shadow-sm">
               <div className="flex justify-between items-start">
                 <div>
-                  <span className="text-[10px] font-mono-geist uppercase font-bold text-slate-400">
+                  <span className="text-[10px] font-mono-geist uppercase font-bold text-slate-500">
                     {r.category} Report • {r.generatedDate}
                   </span>
-                  <h3 className="font-display text-lg font-bold text-white">{r.reportName}</h3>
+                  <h3 className="font-display text-lg font-bold text-slate-900">{r.reportName}</h3>
                 </div>
-                <span className="px-2.5 py-1 text-xs font-mono-geist font-bold rounded bg-[#68fadd]/20 text-[#68fadd]">
+                <span className="px-2.5 py-1 text-xs font-mono-geist font-bold rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200">
                   {r.format} ({r.fileSize})
                 </span>
               </div>
 
-              <div className="flex justify-end space-x-2 pt-2 border-t border-slate-800">
+              <div className="flex justify-end space-x-2 pt-2 border-t border-slate-200/80">
                 <button
                   onClick={() => handleOpenEdit(r)}
-                  className="px-3 py-1.5 bg-[#252b3b] text-slate-300 hover:text-[#68fadd] rounded text-xs font-mono-geist"
+                  className="px-3 py-1.5 bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg text-xs font-mono-geist font-bold transition-colors cursor-pointer"
                 >
                   Edit Record
                 </button>
                 <button
                   onClick={() => handleDelete(r.id)}
-                  className="px-3 py-1.5 bg-[#381619] text-[#ffb4ab] rounded text-xs font-mono-geist"
+                  className="px-3 py-1.5 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-lg text-xs font-mono-geist font-bold transition-colors cursor-pointer"
                 >
                   Delete
                 </button>

@@ -82,25 +82,25 @@ export const ProductManagementView: React.FC<ProductManagementProps> = ({
       {/* Header & Controls */}
       <div className="flex flex-col md:flex-row justify-between md:items-end gap-4">
         <div>
-          <p className="text-xs font-mono-geist uppercase tracking-wider text-slate-400">
+          <p className="text-xs font-mono-geist uppercase font-bold tracking-wider text-slate-500">
             Catalog &amp; Bill of Materials (BOM)
           </p>
-          <h2 className="font-display text-3xl font-bold text-white">
+          <h2 className="font-display text-3xl font-extrabold text-slate-900">
             Product Management
           </h2>
         </div>
 
         <div className="flex items-center space-x-3">
           {/* Category Filters */}
-          <div className="flex space-x-2 bg-[#1a1f2e] p-1.5 rounded-xl border border-slate-800">
+          <div className="flex space-x-1.5 bg-slate-200/70 p-1.5 rounded-2xl border border-slate-300/80 shadow-inner">
             {categories.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-mono-geist font-semibold transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-xl text-xs font-mono-geist font-bold transition-all cursor-pointer ${
                   activeCategory === cat
-                    ? 'bg-[#68fadd] text-[#00201a] shadow-xs'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-indigo-600 text-white shadow-xs'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/80'
                 }`}
               >
                 {cat}
@@ -111,7 +111,7 @@ export const ProductManagementView: React.FC<ProductManagementProps> = ({
           {/* Add Product Button */}
           <button
             onClick={handleOpenAddModal}
-            className="px-4 py-2 bg-[#68fadd] text-[#00201a] rounded-xl font-mono-geist text-xs font-bold uppercase flex items-center space-x-1.5 hover:bg-[#52e8cb] transition-all cursor-pointer shadow-lg shadow-[#68fadd]/10"
+            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-mono-geist text-xs font-bold uppercase flex items-center space-x-1.5 transition-all cursor-pointer shadow-md shadow-indigo-500/20"
           >
             <span className="material-symbols-outlined text-base">add</span>
             <span>Add Product</span>
@@ -125,18 +125,18 @@ export const ProductManagementView: React.FC<ProductManagementProps> = ({
           <div
             key={p.id}
             onClick={() => onSelectProduct(p)}
-            className="glass-card rounded-2xl overflow-hidden border border-slate-800 hover:border-[#68fadd]/40 hover:shadow-2xl transition-all cursor-pointer group flex flex-col justify-between"
+            className="glass-card rounded-2xl overflow-hidden border border-slate-200/80 hover:border-indigo-400 hover:shadow-lg transition-all cursor-pointer group flex flex-col justify-between"
           >
-            <div className="h-64 bg-[#151821] overflow-hidden relative">
+            <div className="h-64 bg-slate-100 overflow-hidden relative">
               <img
                 src={p.image}
                 alt={p.name}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
-              <span className="absolute top-3 left-3 px-2.5 py-1 bg-[#131722]/90 backdrop-blur-md text-white text-[11px] font-mono-geist rounded-md font-bold border border-slate-700">
+              <span className="absolute top-3 left-3 px-2.5 py-1 bg-white/90 backdrop-blur-md text-slate-800 text-[11px] font-mono-geist rounded-lg font-bold border border-slate-200 shadow-xs">
                 {p.sku}
               </span>
-              <span className="absolute top-3 right-3 px-2.5 py-1 bg-[#68fadd] text-[#00201a] text-[11px] font-mono-geist rounded-md font-bold shadow-md">
+              <span className="absolute top-3 right-3 px-2.5 py-1 bg-indigo-600 text-white text-[11px] font-mono-geist rounded-lg font-bold shadow-md">
                 {p.confidence}% AI Forecast
               </span>
             </div>
@@ -145,20 +145,20 @@ export const ProductManagementView: React.FC<ProductManagementProps> = ({
               <div className="space-y-2">
                 <div className="flex justify-between items-start">
                   <div>
-                    <p className="text-[10px] font-mono-geist font-bold uppercase text-slate-400">
+                    <p className="text-[10px] font-mono-geist font-bold uppercase text-slate-500">
                       {p.collection} • {p.category}
                     </p>
-                    <h3 className="font-display text-lg font-bold text-white">
+                    <h3 className="font-display text-lg font-bold text-slate-900">
                       {p.name}
                     </h3>
                   </div>
-                  <span className="font-display font-bold text-base text-[#68fadd]">
+                  <span className="font-display font-black text-base text-indigo-600">
                     {p.price}
                   </span>
                 </div>
 
-                <div className="p-3 bg-[#1f2430] rounded-xl border border-slate-800 text-xs text-slate-300">
-                  <span className="font-mono-geist font-semibold text-slate-200 block mb-0.5">
+                <div className="p-3 bg-slate-50 rounded-xl border border-slate-200/80 text-xs text-slate-700">
+                  <span className="font-mono-geist font-bold text-slate-900 block mb-0.5">
                     Material Specification:
                   </span>
                   {p.material}
@@ -166,10 +166,10 @@ export const ProductManagementView: React.FC<ProductManagementProps> = ({
               </div>
 
               {/* Card Actions (Edit & Delete) */}
-              <div className="pt-3 border-t border-slate-800 flex justify-between items-center space-x-2">
+              <div className="pt-3 border-t border-slate-200/80 flex justify-between items-center space-x-2">
                 <button
                   onClick={(e) => handleOpenEditModal(p, e)}
-                  className="px-3 py-1.5 bg-[#252b3b] text-slate-200 hover:text-[#68fadd] hover:bg-[#2e364a] rounded-lg text-xs font-mono-geist font-semibold flex items-center space-x-1 transition-colors"
+                  className="px-3 py-1.5 bg-slate-100 text-slate-700 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg text-xs font-mono-geist font-bold flex items-center space-x-1 transition-colors cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-sm">edit</span>
                   <span>Edit</span>
@@ -177,7 +177,7 @@ export const ProductManagementView: React.FC<ProductManagementProps> = ({
 
                 <button
                   onClick={(e) => handleDelete(p.id, e)}
-                  className="px-3 py-1.5 bg-[#381619] text-[#ffb4ab] hover:bg-[#4a1c20] rounded-lg text-xs font-mono-geist font-semibold flex items-center space-x-1 transition-colors"
+                  className="px-3 py-1.5 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-lg text-xs font-mono-geist font-bold flex items-center space-x-1 transition-colors cursor-pointer"
                 >
                   <span className="material-symbols-outlined text-sm">delete</span>
                   <span>Delete</span>

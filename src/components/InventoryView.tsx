@@ -143,24 +143,24 @@ export const InventoryView: React.FC<InventoryProps> = ({
       {/* Header & Sub-Tabs */}
       <div className="flex flex-col md:flex-row justify-between md:items-end gap-4">
         <div>
-          <p className="text-xs font-mono-geist uppercase tracking-wider text-slate-400">
+          <p className="text-xs font-mono-geist font-bold uppercase tracking-wider text-slate-500">
             Real-time Logistics &amp; Warehousing
           </p>
-          <h2 className="font-display text-3xl font-bold text-white">
+          <h2 className="font-display text-3xl font-extrabold text-slate-900">
             Inventory &amp; Stock Intelligence
           </h2>
         </div>
 
         <div className="flex items-center space-x-3">
-          <div className="flex space-x-2 bg-[#1a1f2e] p-1.5 rounded-xl border border-slate-800">
+          <div className="flex space-x-1.5 bg-slate-200/70 p-1.5 rounded-2xl border border-slate-300/80 shadow-inner">
             {(['Stock', 'Low Stock Alerts', 'Warehouse'] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-mono-geist font-semibold transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-mono-geist font-bold transition-all cursor-pointer ${
                   activeTab === tab
-                    ? 'bg-[#68fadd] text-[#00201a] shadow-xs font-bold'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-indigo-600 text-white shadow-xs font-bold'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/80'
                 }`}
               >
                 {tab}
@@ -170,7 +170,7 @@ export const InventoryView: React.FC<InventoryProps> = ({
 
           <button
             onClick={handleOpenAdd}
-            className="px-4 py-2 bg-[#68fadd] text-[#00201a] rounded-xl font-mono-geist text-xs font-bold uppercase flex items-center space-x-1.5 hover:bg-[#52e8cb] transition-all cursor-pointer shadow-lg shadow-[#68fadd]/10"
+            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-mono-geist text-xs font-bold uppercase flex items-center space-x-1.5 transition-all cursor-pointer shadow-md shadow-indigo-500/20"
           >
             <span className="material-symbols-outlined text-base">add</span>
             <span>Add Item</span>
@@ -180,10 +180,10 @@ export const InventoryView: React.FC<InventoryProps> = ({
 
       {/* Sub-Tab 1: Stock Table */}
       {activeTab === 'Stock' && (
-        <div className="glass-card rounded-2xl overflow-hidden border border-slate-800 shadow-xl">
+        <div className="glass-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm">
           <table className="w-full text-left border-collapse font-mono-geist text-xs">
             <thead>
-              <tr className="bg-[#181d29] border-b border-slate-800 text-[11px] uppercase tracking-wider text-[#68fadd]">
+              <tr className="bg-slate-100/80 border-b border-slate-200 text-[11px] uppercase tracking-wider text-indigo-700 font-bold">
                 <th className="p-4 pl-6">SKU Code</th>
                 <th className="p-4">Item Name</th>
                 <th className="p-4">Category</th>
@@ -193,25 +193,25 @@ export const InventoryView: React.FC<InventoryProps> = ({
                 <th className="p-4 pr-6 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-slate-200/60">
               {stockItems.map((st) => (
-                <tr key={st.id} className="hover:bg-[#1a2130] transition-colors">
-                  <td className="p-4 pl-6 font-bold text-white">{st.sku}</td>
-                  <td className="p-4 font-bold text-slate-200">{st.itemName}</td>
-                  <td className="p-4 text-slate-400">{st.category}</td>
-                  <td className="p-4 font-bold text-[#68fadd]">{st.quantity.toLocaleString()} {st.unit}</td>
-                  <td className="p-4 text-slate-300">{st.reorderLevel} {st.unit}</td>
-                  <td className="p-4 text-slate-400">{st.warehouseLocation}</td>
+                <tr key={st.id} className="hover:bg-slate-50 transition-colors text-slate-800">
+                  <td className="p-4 pl-6 font-bold text-slate-900">{st.sku}</td>
+                  <td className="p-4 font-bold text-slate-900">{st.itemName}</td>
+                  <td className="p-4 text-slate-600">{st.category}</td>
+                  <td className="p-4 font-extrabold text-indigo-600">{st.quantity.toLocaleString()} {st.unit}</td>
+                  <td className="p-4 text-slate-600">{st.reorderLevel} {st.unit}</td>
+                  <td className="p-4 text-slate-600">{st.warehouseLocation}</td>
                   <td className="p-4 pr-6 text-right space-x-2">
                     <button
                       onClick={() => handleOpenEdit(st)}
-                      className="px-2.5 py-1 bg-[#252b3b] text-slate-300 hover:text-[#68fadd] rounded text-[11px]"
+                      className="px-3 py-1 bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleDelete(st.id)}
-                      className="px-2.5 py-1 bg-[#381619] text-[#ffb4ab] rounded text-[11px]"
+                      className="px-3 py-1 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-lg text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       Delete
                     </button>
@@ -227,41 +227,41 @@ export const InventoryView: React.FC<InventoryProps> = ({
       {activeTab === 'Low Stock Alerts' && (
         <div className="space-y-4">
           {inventoryAlerts.map((inv) => (
-            <div key={inv.id} className="glass-card rounded-2xl p-6 border border-slate-800 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div key={inv.id} className="glass-card rounded-2xl p-6 border border-slate-200/80 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 shadow-sm">
               <div className="space-y-1">
                 <div className="flex items-center space-x-2">
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-bold font-mono-geist ${
-                    inv.status === 'Critical' ? 'bg-[#ba1a1a]/30 text-[#ffb4ab]' : 'bg-[#68fadd]/20 text-[#68fadd]'
+                  <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold font-mono-geist border ${
+                    inv.status === 'Critical' ? 'bg-rose-50 text-rose-700 border-rose-200' : 'bg-amber-50 text-amber-700 border-amber-200'
                   }`}>
                     {inv.status} Risk
                   </span>
-                  <h3 className="font-display text-lg font-bold text-white">{inv.material}</h3>
+                  <h3 className="font-display text-lg font-bold text-slate-900">{inv.material}</h3>
                 </div>
-                <p className="text-xs text-slate-400 font-mono-geist">
-                  Stock: <strong className="text-slate-200">{inv.currentStock}</strong> | Burn: {inv.burnRate} | Supplier: {inv.supplier}
+                <p className="text-xs text-slate-500 font-mono-geist">
+                  Stock: <strong className="text-slate-800">{inv.currentStock}</strong> | Burn: {inv.burnRate} | Supplier: {inv.supplier}
                 </p>
               </div>
 
               <div className="flex items-center space-x-3 w-full md:w-auto">
                 <div className="text-right font-mono-geist text-xs">
-                  <span className="block font-bold text-[#ffb4ab]">{inv.daysLeft} Days Remaining</span>
-                  <span className="text-[10px] text-slate-400">Lead Time: {inv.leadTimeDays} days</span>
+                  <span className="block font-bold text-rose-600">{inv.daysLeft} Days Remaining</span>
+                  <span className="text-[10px] text-slate-500">Lead Time: {inv.leadTimeDays} days</span>
                 </div>
                 <button
                   onClick={() => onSelectInventory && onSelectInventory(inv)}
-                  className="px-3 py-1.5 bg-[#1a237e] text-[#68fadd] hover:bg-[#252f9c] rounded-lg text-xs font-mono-geist font-bold"
+                  className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-mono-geist font-bold cursor-pointer transition-colors shadow-sm"
                 >
                   Reorder
                 </button>
                 <button
                   onClick={() => handleOpenEdit(inv)}
-                  className="px-2.5 py-1.5 bg-[#252b3b] text-slate-300 hover:text-[#68fadd] rounded-lg text-xs font-mono-geist"
+                  className="px-3 py-1.5 bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg text-xs font-mono-geist font-bold transition-colors cursor-pointer"
                 >
                   Edit
                 </button>
                 <button
                   onClick={() => handleDelete(inv.id)}
-                  className="px-2.5 py-1.5 bg-[#381619] text-[#ffb4ab] rounded-lg text-xs font-mono-geist"
+                  className="px-3 py-1.5 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-lg text-xs font-mono-geist font-bold transition-colors cursor-pointer"
                 >
                   Delete
                 </button>
@@ -275,40 +275,40 @@ export const InventoryView: React.FC<InventoryProps> = ({
       {activeTab === 'Warehouse' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {warehouses.map((w) => (
-            <div key={w.id} className="glass-card rounded-2xl p-6 border border-slate-800 space-y-4">
+            <div key={w.id} className="glass-card rounded-2xl p-6 border border-slate-200/80 space-y-4 shadow-sm">
               <div className="flex justify-between items-start">
                 <div>
-                  <span className="text-[10px] font-mono-geist uppercase font-bold text-slate-400">
+                  <span className="text-[10px] font-mono-geist uppercase font-bold text-slate-500">
                     {w.location}
                   </span>
-                  <h3 className="font-display text-xl font-bold text-white">{w.name}</h3>
+                  <h3 className="font-display text-xl font-bold text-slate-900">{w.name}</h3>
                 </div>
-                <span className="px-2.5 py-1 text-xs font-mono-geist font-bold rounded bg-[#1a237e] text-[#68fadd]">
+                <span className="px-2.5 py-1 text-xs font-mono-geist font-bold rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200">
                   {w.totalBays} Bays
                 </span>
               </div>
 
               <div className="space-y-2 font-mono-geist text-xs">
-                <div className="flex justify-between text-slate-300">
+                <div className="flex justify-between text-slate-700 font-semibold">
                   <span>Facility Usage:</span>
-                  <span className="font-bold text-[#68fadd]">{w.capacityUsed}%</span>
+                  <span className="font-extrabold text-indigo-600">{w.capacityUsed}%</span>
                 </div>
-                <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                  <div className="h-full bg-[#68fadd]" style={{ width: `${w.capacityUsed}%` }} />
+                <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                  <div className="h-full bg-indigo-600" style={{ width: `${w.capacityUsed}%` }} />
                 </div>
-                <p className="text-slate-400 pt-1">Facility Director: {w.manager}</p>
+                <p className="text-slate-500 pt-1 font-medium">Facility Director: {w.manager}</p>
               </div>
 
-              <div className="flex justify-end space-x-2 pt-2 border-t border-slate-800">
+              <div className="flex justify-end space-x-2 pt-2 border-t border-slate-200/80">
                 <button
                   onClick={() => handleOpenEdit(w)}
-                  className="px-3 py-1.5 bg-[#252b3b] text-slate-300 hover:text-[#68fadd] rounded text-xs font-mono-geist"
+                  className="px-3 py-1.5 bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg text-xs font-mono-geist font-bold transition-colors cursor-pointer"
                 >
                   Edit Warehouse
                 </button>
                 <button
                   onClick={() => handleDelete(w.id)}
-                  className="px-3 py-1.5 bg-[#381619] text-[#ffb4ab] rounded text-xs font-mono-geist"
+                  className="px-3 py-1.5 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-lg text-xs font-mono-geist font-bold transition-colors cursor-pointer"
                 >
                   Delete
                 </button>

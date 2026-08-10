@@ -139,24 +139,24 @@ export const OrdersView: React.FC<OrdersProps> = ({
       {/* Header & Sub-Tabs */}
       <div className="flex flex-col md:flex-row justify-between md:items-end gap-4">
         <div>
-          <p className="text-xs font-mono-geist uppercase tracking-wider text-slate-400">
+          <p className="text-xs font-mono-geist font-bold uppercase tracking-wider text-slate-500">
             Fulfillment &amp; Bulk Commerce
           </p>
-          <h2 className="font-display text-3xl font-bold text-white">
+          <h2 className="font-display text-3xl font-extrabold text-slate-900">
             Order &amp; Shipping Management
           </h2>
         </div>
 
         <div className="flex items-center space-x-3">
-          <div className="flex space-x-2 bg-[#1a1f2e] p-1.5 rounded-xl border border-slate-800">
+          <div className="flex space-x-1.5 bg-slate-200/70 p-1.5 rounded-2xl border border-slate-300/80 shadow-inner">
             {(['Customer Orders', 'Bulk Orders', 'Order Tracking'] as const).map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActiveTab(tab)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-mono-geist font-semibold transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-xl text-xs font-mono-geist font-bold transition-all cursor-pointer ${
                   activeTab === tab
-                    ? 'bg-[#68fadd] text-[#00201a] shadow-xs font-bold'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-indigo-600 text-white shadow-xs font-bold'
+                    : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/80'
                 }`}
               >
                 {tab}
@@ -166,7 +166,7 @@ export const OrdersView: React.FC<OrdersProps> = ({
 
           <button
             onClick={handleOpenAdd}
-            className="px-4 py-2 bg-[#68fadd] text-[#00201a] rounded-xl font-mono-geist text-xs font-bold uppercase flex items-center space-x-1.5 hover:bg-[#52e8cb] transition-all cursor-pointer shadow-lg shadow-[#68fadd]/10"
+            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-mono-geist text-xs font-bold uppercase flex items-center space-x-1.5 transition-all cursor-pointer shadow-md shadow-indigo-500/20"
           >
             <span className="material-symbols-outlined text-base">add</span>
             <span>Add Entry</span>
@@ -176,10 +176,10 @@ export const OrdersView: React.FC<OrdersProps> = ({
 
       {/* Sub-Tab 1: Customer Orders */}
       {activeTab === 'Customer Orders' && (
-        <div className="glass-card rounded-2xl overflow-hidden border border-slate-800 shadow-xl">
+        <div className="glass-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm">
           <table className="w-full text-left border-collapse font-mono-geist text-xs">
             <thead>
-              <tr className="bg-[#181d29] border-b border-slate-800 text-[11px] uppercase tracking-wider text-[#68fadd]">
+              <tr className="bg-slate-100/80 border-b border-slate-200 text-[11px] uppercase tracking-wider text-indigo-700 font-bold">
                 <th className="p-4 pl-6">Order ID</th>
                 <th className="p-4">Client</th>
                 <th className="p-4">Items</th>
@@ -189,31 +189,31 @@ export const OrdersView: React.FC<OrdersProps> = ({
                 <th className="p-4 pr-6 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-slate-200/60">
               {customerOrders.map((ord) => (
-                <tr key={ord.id} className="hover:bg-[#1a2130] transition-colors">
-                  <td className="p-4 pl-6 font-bold text-white">{ord.id}</td>
-                  <td className="p-4 font-bold text-slate-200">{ord.client}</td>
-                  <td className="p-4 text-slate-300">{ord.items}</td>
-                  <td className="p-4 text-slate-400">{ord.deliveryDate}</td>
+                <tr key={ord.id} className="hover:bg-slate-50 transition-colors text-slate-800">
+                  <td className="p-4 pl-6 font-bold text-slate-900">{ord.id}</td>
+                  <td className="p-4 font-bold text-slate-900">{ord.client}</td>
+                  <td className="p-4 text-slate-600">{ord.items}</td>
+                  <td className="p-4 text-slate-600">{ord.deliveryDate}</td>
                   <td className="p-4">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                      ord.status === 'Delivered' ? 'bg-[#68fadd]/20 text-[#68fadd]' : 'bg-[#1a237e] text-slate-200'
+                    <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold border ${
+                      ord.status === 'Delivered' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-sky-50 text-sky-700 border-sky-200'
                     }`}>
                       {ord.status}
                     </span>
                   </td>
-                  <td className="p-4 font-bold text-white">{ord.volume}</td>
+                  <td className="p-4 font-extrabold text-indigo-600">{ord.volume}</td>
                   <td className="p-4 pr-6 text-right space-x-2">
                     <button
                       onClick={() => handleOpenEdit(ord)}
-                      className="px-2.5 py-1 bg-[#252b3b] text-slate-300 hover:text-[#68fadd] rounded text-[11px]"
+                      className="px-3 py-1 bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleDelete(ord.id)}
-                      className="px-2.5 py-1 bg-[#381619] text-[#ffb4ab] rounded text-[11px]"
+                      className="px-3 py-1 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-lg text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       Delete
                     </button>
@@ -229,49 +229,49 @@ export const OrdersView: React.FC<OrdersProps> = ({
       {activeTab === 'Bulk Orders' && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {bulkOrders.map((bo) => (
-            <div key={bo.id} className="glass-card rounded-2xl p-6 border border-slate-800 space-y-4">
+            <div key={bo.id} className="glass-card rounded-2xl p-6 border border-slate-200/80 space-y-4 shadow-sm">
               <div className="flex justify-between items-start">
                 <div>
-                  <span className="text-[10px] font-mono-geist uppercase font-bold text-slate-400">
+                  <span className="text-[10px] font-mono-geist uppercase font-bold text-slate-500">
                     Bulk Order #{bo.id}
                   </span>
-                  <h3 className="font-display text-xl font-bold text-white">{bo.buyer}</h3>
+                  <h3 className="font-display text-xl font-bold text-slate-900">{bo.buyer}</h3>
                 </div>
-                <span className="px-2.5 py-1 text-xs font-mono-geist font-bold rounded bg-[#68fadd]/20 text-[#68fadd]">
+                <span className="px-2.5 py-1 text-xs font-mono-geist font-bold rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200">
                   {bo.status}
                 </span>
               </div>
 
-              <div className="p-3 bg-[#1f2430] rounded-xl border border-slate-800 text-xs font-mono-geist space-y-2">
-                <div className="flex justify-between text-slate-300">
+              <div className="p-3.5 bg-slate-50 rounded-xl border border-slate-200/80 text-xs font-mono-geist space-y-2">
+                <div className="flex justify-between text-slate-700 font-semibold">
                   <span>Fabric: {bo.fabricType}</span>
-                  <span className="font-bold text-white">{bo.quantityMeters.toLocaleString()} m</span>
+                  <span className="font-bold text-slate-900">{bo.quantityMeters.toLocaleString()} m</span>
                 </div>
                 <div>
-                  <div className="flex justify-between text-[11px] text-slate-400 mb-1">
+                  <div className="flex justify-between text-[11px] text-slate-500 font-bold mb-1">
                     <span>Weaving Progress:</span>
                     <span>{bo.productionProgress}%</span>
                   </div>
-                  <div className="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                    <div className="h-full bg-[#68fadd] transition-all duration-500" style={{ width: `${bo.productionProgress}%` }} />
+                  <div className="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                    <div className="h-full bg-indigo-600 transition-all duration-500" style={{ width: `${bo.productionProgress}%` }} />
                   </div>
                 </div>
-                <div className="flex justify-between text-slate-300 pt-1">
+                <div className="flex justify-between text-slate-700 pt-1 font-semibold">
                   <span>Target Date: {bo.targetDate}</span>
-                  <span className="font-bold text-[#68fadd]">{bo.totalAmount}</span>
+                  <span className="font-extrabold text-indigo-600">{bo.totalAmount}</span>
                 </div>
               </div>
 
-              <div className="flex justify-end space-x-2 pt-2 border-t border-slate-800">
+              <div className="flex justify-end space-x-2 pt-2 border-t border-slate-200/80">
                 <button
                   onClick={() => handleOpenEdit(bo)}
-                  className="px-3 py-1.5 bg-[#252b3b] text-slate-300 hover:text-[#68fadd] rounded text-xs font-mono-geist"
+                  className="px-3 py-1.5 bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg text-xs font-mono-geist font-bold transition-colors cursor-pointer"
                 >
                   Edit Bulk Order
                 </button>
                 <button
                   onClick={() => handleDelete(bo.id)}
-                  className="px-3 py-1.5 bg-[#381619] text-[#ffb4ab] rounded text-xs font-mono-geist"
+                  className="px-3 py-1.5 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-lg text-xs font-mono-geist font-bold transition-colors cursor-pointer"
                 >
                   Delete
                 </button>
@@ -283,10 +283,10 @@ export const OrdersView: React.FC<OrdersProps> = ({
 
       {/* Sub-Tab 3: Order Tracking */}
       {activeTab === 'Order Tracking' && (
-        <div className="glass-card rounded-2xl overflow-hidden border border-slate-800 shadow-xl">
+        <div className="glass-card rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm">
           <table className="w-full text-left border-collapse font-mono-geist text-xs">
             <thead>
-              <tr className="bg-[#181d29] border-b border-slate-800 text-[11px] uppercase tracking-wider text-[#68fadd]">
+              <tr className="bg-slate-100/80 border-b border-slate-200 text-[11px] uppercase tracking-wider text-indigo-700 font-bold">
                 <th className="p-4 pl-6">Tracking ID</th>
                 <th className="p-4">Order Ref</th>
                 <th className="p-4">Stage</th>
@@ -297,18 +297,18 @@ export const OrdersView: React.FC<OrdersProps> = ({
                 <th className="p-4 pr-6 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-slate-200/60">
               {trackingItems.map((tr) => (
-                <tr key={tr.id} className="hover:bg-[#1a2130] transition-colors">
-                  <td className="p-4 pl-6 font-bold text-white">{tr.id}</td>
-                  <td className="p-4 font-bold text-slate-200">{tr.orderId}</td>
-                  <td className="p-4 text-slate-300">{tr.currentStage}</td>
-                  <td className="p-4 text-slate-400">{tr.carrier}</td>
-                  <td className="p-4 font-mono-geist text-slate-300">{tr.trackingNumber}</td>
-                  <td className="p-4 text-slate-400">{tr.estimatedArrival}</td>
+                <tr key={tr.id} className="hover:bg-slate-50 transition-colors text-slate-800">
+                  <td className="p-4 pl-6 font-bold text-slate-900">{tr.id}</td>
+                  <td className="p-4 font-bold text-slate-900">{tr.orderId}</td>
+                  <td className="p-4 text-slate-700">{tr.currentStage}</td>
+                  <td className="p-4 text-slate-600">{tr.carrier}</td>
+                  <td className="p-4 font-mono-geist text-slate-700 font-medium">{tr.trackingNumber}</td>
+                  <td className="p-4 text-slate-600">{tr.estimatedArrival}</td>
                   <td className="p-4">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${
-                      tr.status === 'On Track' ? 'bg-[#68fadd]/20 text-[#68fadd]' : 'bg-[#ba1a1a]/30 text-[#ffb4ab]'
+                    <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-bold border ${
+                      tr.status === 'On Track' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-rose-50 text-rose-700 border-rose-200'
                     }`}>
                       {tr.status}
                     </span>
@@ -316,13 +316,13 @@ export const OrdersView: React.FC<OrdersProps> = ({
                   <td className="p-4 pr-6 text-right space-x-2">
                     <button
                       onClick={() => handleOpenEdit(tr)}
-                      className="px-2.5 py-1 bg-[#252b3b] text-slate-300 hover:text-[#68fadd] rounded text-[11px]"
+                      className="px-3 py-1 bg-slate-100 text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 rounded-lg text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       Edit
                     </button>
                     <button
                       onClick={() => handleDelete(tr.id)}
-                      className="px-2.5 py-1 bg-[#381619] text-[#ffb4ab] rounded text-[11px]"
+                      className="px-3 py-1 bg-rose-50 text-rose-700 hover:bg-rose-100 rounded-lg text-[11px] font-bold transition-colors cursor-pointer"
                     >
                       Delete
                     </button>
